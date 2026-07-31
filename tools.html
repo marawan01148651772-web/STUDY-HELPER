@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أدوات المذاكرة والتركيز | مروان مصطفى</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-subject="tools">
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap gold-icon"></i>
+            <span>Marawan Study Space</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fa-solid fa-house"></i> الرئيسية</a>
+            <a href="arabic.html"><i class="fa-solid fa-book-quran"></i> العربية</a>
+            <a href="history.html"><i class="fa-solid fa-landmark"></i> التاريخ</a>
+            <a href="english.html"><i class="fa-solid fa-language"></i> English</a>
+            <a href="tools.html" class="active"><i class="fa-solid fa-screwdriver-wrench"></i> مركز الأدوات</a>
+        </div>
+    </nav>
+
+    <header class="subject-header">
+        <span class="teacher-badge"><i class="fa-solid fa-brain"></i> Focus & Productivity Zone</span>
+        <h1>مركز الأدوات والتركيز الفائق</h1>
+        <p>كل الميزات والأدوات التي تحتاجها لجلسة مذاكرة مثالية بدون تشتت</p>
+    </header>
+
+    <main class="container">
+        <!-- 1. Pomodoro Advanced Widget -->
+        <div class="pomodoro-card">
+            <div class="pomo-info">
+                <h3><i class="fa-solid fa-stopwatch gold-icon"></i> مؤقت التركيز الذهبي (Pomodoro)</h3>
+                <p>قسم وقتك: 25 دقيقة مذاكرة + 5 دقائق راحة</p>
+            </div>
+            <div class="pomo-timer" id="timer">25:00</div>
+            <div class="pomo-controls">
+                <button onclick="startTimer()"><i class="fa-solid fa-play"></i> ابدأ</button>
+                <button onclick="pauseTimer()"><i class="fa-solid fa-pause"></i> إيقاف</button>
+                <button onclick="resetTimer()"><i class="fa-solid fa-rotate-right"></i> إعادة</button>
+            </div>
+        </div>
+
+        <!-- 2. Daily To-Do List Widget -->
+        <div class="add-box">
+            <h3><i class="fa-solid fa-list-check gold-icon"></i> قائمة مهام المذاكرة اليومية (Daily Tasks)</h3>
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="اكتب المهمة (مثلاً: حل 30 سؤال تاريخ)...">
+                <button onclick="addNewTask()"><i class="fa-solid fa-plus"></i> إضافة مهمة</button>
+            </div>
+            <div class="items-list" id="todoList" style="margin-top: 15px;"></div>
+        </div>
+
+        <!-- 3. Ambient Sounds for Concentration -->
+        <div class="content-section" style="margin-bottom: 2rem;">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-headphones"></i> أصوات خلفية للتركيز (Ambient Noise)</h2>
+            </div>
+            <p style="color: var(--text-sub); margin-bottom: 1rem;">اختر الصوت المفضّل لديك للمذاكرة بعمق:</p>
+            <div class="input-group">
+                <button onclick="playAmbient('rain')" style="background: rgba(255,255,255,0.1); color: #fff;"><i class="fa-solid fa-cloud-showers-heavy"></i> صوت المطر</button>
+                <button onclick="playAmbient('library')" style="background: rgba(255,255,255,0.1); color: #fff;"><i class="fa-solid fa-book-reader"></i> هدوء الطبيعة والماء</button>
+                <button onclick="stopAmbient()" style="background: var(--danger); color: #fff;"><i class="fa-solid fa-stop"></i> إيقاف الصوت</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadTasks);
+
+        function addNewTask() {
+            const input = document.getElementById('taskInput');
+            const text = input.value.trim();
+            if(!text) return;
+
+            const tasks = JSON.parse(localStorage.getItem('marawan_tasks') || '[]');
+            tasks.push({ id: Date.now(), text: text, done: false });
+            localStorage.setItem('marawan_tasks', JSON.stringify(tasks));
+            input.value = '';
+            loadTasks();
+        }
+
+        function loadTasks() {
+            const tasks = JSON.parse(localStorage.getItem('marawan_tasks') || '[]');
+            const list = document.getElementById('todoList');
+            if(!list) return;
+            list.innerHTML = '';
+
+            tasks.forEach(t => {
+                const item = document.createElement('div');
+                item.className = 'item-card';
+                item.style.textDecoration = t.done ? 'line-through' : 'none';
+                item.style.opacity = t.done ? '0.6' : '1';
+                item.innerHTML = `
+                    <span onclick="toggleTask(${t.id})" style="cursor:pointer;"><i class="fa-regular ${t.done ? 'fa-circle-check' : 'fa-circle'}"></i> ${t.text}</span>
+                    <button onclick="deleteTask(${t.id})"><i class="fa-solid fa-trash"></i></button>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function toggleTask(id) {
+            let tasks = JSON.parse(localStorage.getItem('marawan_tasks') || '[]');
+            tasks = tasks.map(t => t.id === id ? {...t, done: !t.done} : t);
+            localStorage.setItem('marawan_tasks', JSON.stringify(tasks));
+            loadTasks();
+        }
+
+        function deleteTask(id) {
+            let tasks = JSON.parse(localStorage.getItem('marawan_tasks') || '[]');
+            tasks = tasks.filter(t => t.id !== id);
+            localStorage.setItem('marawan_tasks', JSON.stringify(tasks));
+            loadTasks();
+        }
+
+        let currentAudio = null;
+        function playAmbient(type) {
+            if(currentAudio) currentAudio.pause();
+            const sounds = {
+                rain: 'https://www.soundjay.com/nature/rain-01.mp3',
+                library: 'https://www.soundjay.com/nature/river-1.mp3'
+            };
+            if(sounds[type]) {
+                currentAudio = new Audio(sounds[type]);
+                currentAudio.loop = true;
+                currentAudio.play();
+            }
+        }
+        function stopAmbient() {
+            if(currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Language | Miss Manal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-subject="english" class="ltr-body">
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap gold-icon"></i>
+            <span>Marawan Study Space</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="arabic.html"><i class="fa-solid fa-book-quran"></i> Arabic</a>
+            <a href="history.html"><i class="fa-solid fa-landmark"></i> History</a>
+            <a href="english.html" class="active"><i class="fa-solid fa-language"></i> English</a>
+            <a href="tools.html"><i class="fa-solid fa-screwdriver-wrench"></i> Tools Zone</a>
+        </div>
+    </nav>
+
+    <header class="subject-header">
+        <span class="teacher-badge"><i class="fa-solid fa-chalkboard-user"></i> Miss Manal | <i class="fa-solid fa-phone"></i> 01287806735</span>
+        <h1>English Subject Hub</h1>
+        <p>Grammar Tricks, Essential Questions & Personal Notes</p>
+    </header>
+
+    <main class="container">
+        <div class="pomodoro-card">
+            <div class="pomo-info">
+                <h3><i class="fa-solid fa-stopwatch gold-icon"></i> Focus Timer (Pomodoro)</h3>
+                <p>Maintain deep focus for 25 minutes</p>
+            </div>
+            <div class="pomo-timer" id="timer">25:00</div>
+            <div class="pomo-controls">
+                <button onclick="startTimer()"><i class="fa-solid fa-play"></i> Start</button>
+                <button onclick="pauseTimer()"><i class="fa-solid fa-pause"></i> Pause</button>
+                <button onclick="resetTimer()"><i class="fa-solid fa-rotate-right"></i> Reset</button>
+            </div>
+        </div>
+
+        <div class="add-box">
+            <h3><i class="fa-solid fa-plus-circle gold-icon"></i> Add New Entry</h3>
+            <div class="input-group">
+                <select id="sectionSelect">
+                    <option value="tricks">Grammar & Tricks</option>
+                    <option value="questions">Important Questions</option>
+                    <option value="notes">Personal Notes</option>
+                </select>
+                <input type="text" id="itemInput" placeholder="Type your note or question here...">
+                <button onclick="addItem()"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+            </div>
+        </div>
+
+        <div class="sections-grid">
+            <div class="content-section">
+                <div class="section-header"><h2><i class="fa-solid fa-lightbulb"></i> Grammar & Language Tricks</h2></div>
+                <div class="items-list" id="tricksList"></div>
+            </div>
+            <div class="content-section">
+                <div class="section-header"><h2><i class="fa-solid fa-circle-question"></i> Essential Exam Questions</h2></div>
+                <div class="items-list" id="questionsList"></div>
+            </div>
+            <div class="content-section">
+                <div class="section-header"><h2><i class="fa-solid fa-pen-to-square"></i> Vocab & Personal Notes</h2></div>
+                <div class="items-list" id="notesList"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

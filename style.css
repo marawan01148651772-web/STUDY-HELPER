@@ -1,0 +1,59 @@
+:root {
+    --bg-dark: #0d1117;
+    --card-bg: rgba(22, 27, 34, 0.85);
+    --card-hover: rgba(30, 38, 48, 0.95);
+    --gold: #d4af37;
+    --gold-hover: #f3c638;
+    --text-main: #f0f6fc;
+    --text-sub: #8b949e;
+    --border-color: rgba(212, 175, 55, 0.2);
+    --danger: #e74c3c;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', 'Poppins', sans-serif; }
+body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; line-height: 1.6; }
+.ltr-body { direction: ltr; }
+
+/* Navbar */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 5%; background: rgba(13, 17, 23, 0.95); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; }
+.logo { font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 10px; color: var(--gold); }
+.nav-links { display: flex; gap: 15px; flex-wrap: wrap; }
+.nav-links a { color: var(--text-sub); text-decoration: none; font-weight: 500; transition: 0.3s; padding: 6px 12px; border-radius: 8px; }
+.nav-links a:hover, .nav-links a.active { color: var(--gold); background: rgba(212, 175, 55, 0.1); }
+.gold-icon { color: var(--gold); }
+
+/* Layout */
+.container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
+.hero-section { padding: 3rem 1.5rem 1rem; display: flex; justify-content: center; }
+.profile-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 2.5rem; display: flex; align-items: center; gap: 2rem; width: 100%; max-width: 900px; }
+.avatar-icon { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), #8a701e); display: flex; justify-content: center; align-items: center; font-size: 2.5rem; color: #000; }
+.profile-info h1 { font-size: 2.2rem; font-weight: 800; }
+.badge { background: rgba(212, 175, 55, 0.15); color: var(--gold); padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; border: 1px solid var(--border-color); }
+.subtitle { color: var(--text-sub); margin: 0.5rem 0 1rem; }
+.phone-tag { display: inline-flex; align-items: center; gap: 8px; color: var(--text-main); background: rgba(255, 255, 255, 0.05); padding: 6px 16px; border-radius: 10px; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.1); }
+
+/* Cards & Sections */
+.section-title { font-size: 1.8rem; margin: 2rem 0 1.5rem; border-bottom: 2px solid var(--gold); display: inline-block; }
+.subjects-grid, .sections-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.subject-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 2rem; text-decoration: none; color: var(--text-main); transition: 0.3s; }
+.subject-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+.card-icon { font-size: 2.5rem; color: var(--gold); margin-bottom: 1rem; }
+.teacher-tag { font-size: 0.85rem; color: var(--gold); font-weight: 600; }
+
+.subject-header { text-align: center; padding: 3rem 1.5rem; background: rgba(22, 27, 34, 0.5); border-bottom: 1px solid var(--border-color); }
+.teacher-badge { background: var(--gold); color: #000; padding: 4px 16px; border-radius: 20px; font-weight: 700; margin-bottom: 1rem; display: inline-block; }
+
+/* Widgets */
+.pomodoro-card, .add-box, .content-section { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem; }
+.pomo-timer { font-size: 2.5rem; font-weight: 800; color: var(--gold); margin: 0.5rem 0; }
+.pomo-controls button, .input-group button { background: var(--gold); color: #000; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.pomo-controls button:hover, .input-group button:hover { background: var(--gold-hover); }
+.input-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem; }
+.input-group select, .input-group input { background: #0d1117; border: 1px solid var(--border-color); color: #fff; padding: 10px; border-radius: 8px; }
+.input-group input { flex: 1; min-width: 200px; }
+
+.items-list { display: flex; flex-direction: column; gap: 10px; margin-top: 1rem; }
+.item-card { background: rgba(13, 17, 23, 0.8); padding: 10px 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255, 255, 255, 0.05); }
+.item-card button { background: none; border: none; color: var(--danger); cursor: pointer; }
+
+footer { text-align: center; padding: 2rem; color: var(--text-sub); border-top: 1px solid var(--border-color); margin-top: 3rem; }
